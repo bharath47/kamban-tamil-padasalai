@@ -208,6 +208,7 @@ address { font-style: normal; font-size: 1.15rem; margin-bottom: 12px; }
 }
 .contact:hover { background: rgba(255, 255, 255, .2); }
 .contact span { font-size: 1.5rem; }
+.contact { font-size: .92rem; }
 .contact b { color: var(--gold-light); }
 .banner { display: inline-block; padding: 10px 26px; border-radius: 999px; background: linear-gradient(#f7d77a, #e8a317); color: var(--maroon-dark); font-weight: 800; text-transform: uppercase; font-size: .9rem; margin: 0; }
 .flyer img { width: min(460px, 100%); border: 4px solid var(--gold); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -215,6 +216,43 @@ address { font-style: normal; font-size: 1.15rem; margin-bottom: 12px; }
 .site-footer { background: var(--maroon-dark); color: #f3e6c4; text-align: center; padding: 22px 0; border-top: 4px solid var(--gold); }
 .site-footer p { margin: 4px 0; }
 .foot-ta { color: var(--gold-light); font-size: 1.2rem; font-weight: 700; }
+
+/* Collapsible calendar */
+.cal-details > summary {
+  list-style: none; cursor: pointer; display: inline-block; margin: 6px 0 4px; padding: 8px 20px;
+  border: 2px solid var(--maroon); border-radius: 999px; background: var(--maroon); color: #fff; font-weight: 800; user-select: none;
+}
+.cal-details > summary::-webkit-details-marker { display: none; }
+.cal-details > summary:hover { background: var(--maroon-dark); }
+.cal-details .when-closed { display: inline; }
+.cal-details .when-open { display: none; }
+.cal-details[open] .when-closed { display: none; }
+.cal-details[open] .when-open { display: inline; }
+
+/* Enquiry form */
+.enquiry {
+  max-width: 640px; margin: 28px auto; padding: 22px; text-align: left;
+  background: rgba(255, 255, 255, .08); border: 2px solid var(--gold); border-radius: var(--radius);
+}
+.enquiry h3 { margin: 0 0 4px; color: var(--gold-light); font-family: "Cinzel", serif; }
+.enquiry h3 span { font-family: "Noto Sans Tamil", sans-serif; font-size: .8em; margin-left: 8px; }
+.enquiry .hint { margin: 0 0 14px; font-size: .9rem; color: #f3e6c4; }
+.enquiry label { display: block; font-weight: 700; margin-bottom: 12px; }
+.enquiry .req { color: var(--gold-light); }
+.enquiry .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.enquiry input, .enquiry textarea {
+  display: block; width: 100%; margin-top: 4px; padding: 10px 12px; font: inherit; font-weight: 400;
+  color: var(--ink); background: #fff; border: 2px solid transparent; border-radius: 8px;
+}
+.enquiry input:focus, .enquiry textarea:focus { outline: 3px solid var(--gold); }
+.enquiry [aria-invalid="true"] { border-color: #ff8a80; }
+.enquiry textarea { resize: vertical; }
+.enquiry .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-msg { min-height: 1.4em; margin: 0 0 10px; font-weight: 700; }
+.form-msg.ok { color: #b9f6ca; }
+.form-msg.err { color: #ffcdd2; }
+.form-msg a { color: var(--gold-light); }
+.enquiry .btn:disabled { opacity: .6; cursor: wait; }
 
 /* Responsive */
 html, body { overflow-x: hidden; }
@@ -236,6 +274,8 @@ h1, .ta-title, .hero-invite { overflow-wrap: anywhere; }
 }
 
 @media (max-width: 600px) {
+  .enquiry { padding: 16px; }
+  .enquiry .row { grid-template-columns: 1fr; gap: 0; }
   .section { padding: 40px 0; }
   .hero { padding: 28px 0 56px; }
   .hero-logo { width: 140px; height: 140px; }
@@ -265,7 +305,7 @@ h1, .ta-title, .hero-invite { overflow-wrap: anywhere; }
 
 /* Print: calendar only */
 @media print {
-  .site-header, .hero, .facts, #about, #location, #contact, .section:last-of-type, .site-footer, .controls, .skip, .day-info { display: none !important; }
+  .site-header, .hero, .facts, #about, #location, #contact, .section:last-of-type, .site-footer, .controls, .skip, .day-info, .cal-details > summary { display: none !important; }
   .section-alt { background: #fff; padding: 0; }
   .months { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .day { min-height: 36px; font-size: .75rem; }

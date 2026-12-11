@@ -103,12 +103,52 @@
       </div>
     </section>
 
+    <section class="section section-maroon" id="contact">
+      <div class="wrap center">
+        <p class="admission">Admission open for 2027</p>
+        <h2 class="section-title light">Contact us</h2>
+        <div class="contacts">
+          <a class="contact" href="tel:+64210716148"><span>📞</span><b>Balaji</b>+64 21 071 6148</a>
+          <a class="contact" href="tel:+642041437885"><span>📞</span><b>Bharath</b>+64 20 4143 7885</a>
+          <a class="contact" href="mailto:nztamilschool@gmail.com"><span>✉️</span><b>Email</b>nztamilschool@gmail.com</a>
+          <a class="contact" href="https://www.facebook.com/KambanTamilSchool" target="_blank" rel="noopener"><span>👍</span><b>Facebook</b>KambanTamilSchool</a>
+        </div>
+
+        <form id="enquiryForm" class="enquiry" novalidate>
+          <h3>Send us a message <span lang="ta">செய்தி அனுப்புங்கள்</span></h3>
+          <p class="hint">Name is required, plus either an email or a phone number so we can reply.</p>
+          <label>Name <span class="req">*</span>
+            <input type="text" name="name" id="fName" autocomplete="name" maxlength="100" required>
+          </label>
+          <div class="row">
+            <label>Email
+              <input type="email" name="email" id="fEmail" autocomplete="email" maxlength="150">
+            </label>
+            <label>Phone number
+              <input type="tel" name="phone" id="fPhone" autocomplete="tel" maxlength="30" inputmode="tel">
+            </label>
+          </div>
+          <label>Message
+            <textarea name="message" id="fMessage" rows="4" maxlength="2000"></textarea>
+          </label>
+          <input type="text" name="_honey" id="fHoney" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+          <button class="btn btn-gold" type="submit" id="formBtn">Send message</button>
+        </form>
+
+        <p class="banner">Join us in celebrating and nurturing our mother tongue</p>
+      </div>
+    </section>
+
     <section class="section section-alt" id="calendar">
       <div class="wrap">
         <h2 class="section-title">2027 Tamil Calendar <span lang="ta">தமிழ் நாட்காட்டி 2027</span></h2>
         <p class="lead">Classes run on <b>Saturdays during New Zealand school terms</b>. Each day shows the Tamil date (month and day) beneath the English date. Thiruvalluvar Aandu <span lang="ta">2058</span> begins on Thai 1 (15 January 2027).</p>
 
         <div class="terms" id="terms"></div>
+
+        <details class="cal-details" id="calDetails" open>
+          <summary><span class="when-open">Hide calendar ▲</span><span class="when-closed">Show calendar ▼</span></summary>
 
         <div class="controls">
           <div class="tabs" role="tablist" aria-label="Calendar view">
@@ -130,6 +170,7 @@
         <div id="dayInfo" class="day-info" role="status" aria-live="polite"></div>
         <div id="view-year" class="view"></div>
         <div id="view-list" class="view" hidden></div>
+        </details>
 
         <div class="keydates">
           <h3>Key dates 2027</h3>
@@ -157,20 +198,6 @@
           <iframe title="Map to Petone Community House" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
             src="https://www.google.com/maps?q=Petone+Community+House,+6+Britannia+Street,+Petone,+Lower+Hutt&output=embed"></iframe>
         </div>
-      </div>
-    </section>
-
-    <section class="section section-maroon" id="contact">
-      <div class="wrap center">
-        <p class="admission">Admission open for 2027</p>
-        <h2 class="section-title light">Contact us</h2>
-        <div class="contacts">
-          <a class="contact" href="tel:+64210716148"><span>📞</span><b>Balaji</b>+64 21 071 6148</a>
-          <a class="contact" href="tel:+642041437885"><span>📞</span><b>Bharath</b>+64 20 4143 7885</a>
-          <a class="contact" href="mailto:nztamilschool@gmail.com"><span>✉️</span><b>Email</b>nztamilschool@gmail.com</a>
-          <a class="contact" href="https://www.facebook.com/KambanTamilSchool" target="_blank" rel="noopener"><span>👍</span><b>Facebook</b>KambanTamilSchool</a>
-        </div>
-        <p class="banner">Join us in celebrating and nurturing our mother tongue</p>
       </div>
     </section>
 

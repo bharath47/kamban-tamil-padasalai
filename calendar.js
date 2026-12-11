@@ -201,14 +201,68 @@
     }
   }
 
+  function setupForm() {
+    const form = $("#enquiryForm");
+    const msg = $("#formMsg"), btn = $("#formBtn");
+    const f = { name: $("#fName"), email: $("#fEmail"), phone: $("#fPhone"), message: $("#fMessage") };
+    const show = (text, ok) => { msg.textContent = text; msg.className = `form-msg ${ok ? "ok" : "err"}`; };
+    const clearErr = () => Object.values(f).forEach((el) => el.removeAttribute("aria-invalid"));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearErr();
+      const v = Object.fromEntries(Object.entries(f).map(([k, el]) => [k, el.value.trim()]));
+
+      if (!v.name) { f.name.setAttribute("aria-invalid", "true"); f.name.focus(); return show("Please enter your name.", false); }
+      if (!v.email && !v.phone) {
+        f.email.setAttribute("aria-invalid", "true"); f.phone.setAttribute("aria-invalid", "true"); f.email.focus();
+        return show("Please enter an email address or a phone number.", false);
+      }
+      if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) {
+        f.email.setAttribute("aria-invalid", "true"); f.email.focus(); return show("Please enter a valid email address.", false);
+      }
+      if (v.phone && !/^\+?[\d\s()-]{7,30}$/.test(v.phone)) {
+        f.phone.setAttribute("aria-invalid", "true"); f.phone.focus(); return show("Please enter a valid phone number.", false);
+      }
+
+      if ($("#fHoney").value) { form.reset(); return show("Thank you! Your message has been sent.", true); }
+
+      btn.disabled = true;
+      show("Sending…", true);
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/nztamilschool@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name: v.name, email: v.email || "Not provided", phone: v.phone || "Not provided", message: v.message || "(no message)",
+            _subject: `Website enquiry from ${v.name}`, _template: "table", _captcha: "false",
+            ...(v.email ? { _replyto: v.email } : {}),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || String(data.success) !== "true") throw new Error(data.message || "Send failed");
+        form.reset();
+        show("Thank you! Your message has been sent. We will get back to you soon.", true);
+      } catch {
+        const body = encodeURIComponent(`Name: ${v.name}\nEmail: ${v.email}\nPhone: ${v.phone}\n\n${v.message}`);
+        msg.className = "form-msg err";
+        msg.innerHTML = `Sorry, we could not send your message. Please <a href="mailto:nztamilschool@gmail.com?subject=Website%20enquiry&body=${body}">email us directly</a> or call us.`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
   function setupUI() {
+    const details = $("#calDetails");
+    $("#printBtn").addEventListener("click", () => { details.open = true; $("#view-year").hidden = false; window.print(); });
+    setupForm();
     document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
       document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
       $("#view-year").hidden = b.dataset.view !== "year";
       $("#view-list").hidden = b.dataset.view !== "list";
     }));
     $("#toggleTamil").addEventListener("change", (e) => document.body.classList.toggle("hide-tamil", !e.target.checked));
-    $("#printBtn").addEventListener("click", () => { $("#view-year").hidden = false; window.print(); });
 
     const nav = $("#nav"), toggle = document.querySelector(".nav-toggle");
     toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(nav.classList.toggle("open"))));
