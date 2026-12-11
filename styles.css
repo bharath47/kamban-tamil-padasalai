@@ -217,17 +217,55 @@ address { font-style: normal; font-size: 1.15rem; margin-bottom: 12px; }
 .foot-ta { color: var(--gold-light); font-size: 1.2rem; font-weight: 700; }
 
 /* Responsive */
+html, body { overflow-x: hidden; }
+h1, .ta-title, .hero-invite { overflow-wrap: anywhere; }
+.day[data-key] { cursor: pointer; }
+.day.selected { outline: 3px solid var(--gold); outline-offset: 1px; z-index: 1; }
+.day-info {
+  display: none; position: sticky; top: 70px; z-index: 10; margin: 0 0 14px; padding: 10px 14px; white-space: pre-line;
+  background: #fff; border-left: 6px solid var(--maroon); border-radius: 10px; box-shadow: var(--shadow); font-size: .95rem;
+}
+.day-info.show { display: block; }
+
 @media (max-width: 800px) {
   .nav-toggle { display: block; }
-  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--maroon); flex-direction: column; padding: 14px; gap: 12px; border-bottom: 3px solid var(--gold); }
+  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--maroon); flex-direction: column; align-items: stretch; text-align: center; padding: 14px; gap: 12px; border-bottom: 3px solid var(--gold); }
   .nav.open { display: flex; }
   .two-col { grid-template-columns: 1fr; }
   .months { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 600px) {
+  .section { padding: 40px 0; }
+  .hero { padding: 28px 0 56px; }
+  .hero-logo { width: 140px; height: 140px; }
+  .ribbon { padding: 8px 14px; font-size: .95rem; }
+  .hero-tag, .hero-tag-ta { font-size: 1.1rem; }
+  .brand strong { font-size: .85rem; }
+  .brand small { font-size: .72rem; }
+  .facts { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: -28px; }
+  .fact { padding: 10px 6px; font-size: .9rem; }
+  .terms { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .term-card { padding: 10px; }
+  .controls { gap: 10px; }
+  .tabs button { padding: 8px 12px; font-size: .9rem; }
+  .legend { font-size: .8rem; gap: 6px 12px; }
+  .grid { padding: 4px; gap: 2px; }
+  .day { min-height: 46px; padding: 2px 3px; font-size: .9rem; }
+  .dow { font-size: .65rem; }
+  .month-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .list-term li { gap: 6px 10px; }
+  .list-term .d { min-width: 0; flex: 1 1 100%; }
+  .keydates { padding: 14px; }
+  .map iframe { height: 260px; }
+  .banner { font-size: .8rem; padding: 10px 16px; }
+  .admission { font-size: 1rem; }
+  .section-title { font-size: 1.4rem; }
+}
+
 /* Print: calendar only */
 @media print {
-  .site-header, .hero, .facts, #about, #location, #contact, .section:last-of-type, .site-footer, .controls, .skip { display: none !important; }
+  .site-header, .hero, .facts, #about, #location, #contact, .section:last-of-type, .site-footer, .controls, .skip, .day-info { display: none !important; }
   .section-alt { background: #fff; padding: 0; }
   .months { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .day { min-height: 36px; font-size: .75rem; }

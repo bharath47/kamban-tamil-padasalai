@@ -135,13 +135,22 @@
       if (info.isClass && info.check) cls.push("check");
       if (info.key === today) cls.push("today");
       const tl = info.tamil.day === 1 ? `${info.tamil.month.ta} 1` : info.tamil.day;
-      html += `<div class="${cls.join(" ")}" title="${tooltip(d, info).replace(/"/g, "&quot;")}">${day}<span class="ta-d${info.tamil.day === 1 ? " first" : ""}" lang="ta">${tl}</span></div>`;
+      html += `<div class="${cls.join(" ")}" data-key="${info.key}" title="${tooltip(d, info).replace(/"/g, "&quot;")}">${day}<span class="ta-d${info.tamil.day === 1 ? " first" : ""}" lang="ta">${tl}</span></div>`;
     }
     return html + `</div></article>`;
   }
 
   function renderYear() {
     $("#view-year").innerHTML = `<div class="months">${EN_MONTHS.map((_, m) => buildMonth(m)).join("")}</div>`;
+    $("#view-year").addEventListener("click", (e) => {
+      const cell = e.target.closest(".day[data-key]");
+      if (!cell) return;
+      document.querySelectorAll(".day.selected").forEach((x) => x.classList.remove("selected"));
+      cell.classList.add("selected");
+      const box = $("#dayInfo");
+      box.textContent = cell.title;
+      box.classList.add("show");
+    });
   }
 
   function renderTerms() {
