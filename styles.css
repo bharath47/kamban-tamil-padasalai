@@ -216,6 +216,9 @@ address { font-style: normal; font-size: 1.15rem; margin-bottom: 12px; }
 .site-footer { background: var(--maroon-dark); color: #f3e6c4; text-align: center; padding: 22px 0; border-top: 4px solid var(--gold); }
 .site-footer p { margin: 4px 0; }
 .foot-ta { color: var(--gold-light); font-size: 1.2rem; font-weight: 700; }
+.foot-note { color: #fff; font-size: 1.05rem; font-style: italic; }
+.contacts-phones { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: 0; }
+.contacts-online { grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: center; margin-top: 16px; }
 
 /* Collapsible calendar */
 .cal-details > summary {
